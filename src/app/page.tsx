@@ -4,17 +4,26 @@ import {
   ArrowDownRight,
   ArrowUp,
   ArrowUpRight,
+  BriefcaseBusiness,
+  CodeXml,
   Download,
   Globe,
+  GraduationCap,
+  Linkedin,
+  Mail,
   MapPin,
+  MessageCircle,
+  PanelsTopLeft,
   Plus,
+  Workflow,
 } from "lucide-react";
 import { portfolio as profile } from "../data/portfolio";
-import { Clock, CopyLink, Header, Motion } from "../components/Interactions";
+import { Clock, Header, Motion } from "../components/Interactions";
 import { Wireframe } from "../components/Artwork";
 import { Skyline } from "../components/Skyline";
 import { OrderFlow } from "../components/OrderFlow";
 import { Network } from "../components/Network";
+import { InventoryTracker, SalesDashboard, TaskManager } from "../components/ProjectDemos";
 
 function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
   return (
@@ -25,13 +34,12 @@ function SectionLabel({ number, children }: { number: string; children: React.Re
 }
 
 function Hero() {
-  const { role, company } = profile.experience[0];
   return (
     <section className="hero" id="home" aria-label="Introduction">
       <div className="wrap hero-layout">
         <div className="intro">
           <div className="eyebrow specialty flex items-center">
-            <span aria-hidden="true" />{profile.specialty}
+            <span aria-hidden="true" />Personal portfolio
           </div>
           <h1 aria-label={profile.name}>
             {profile.name.split(" ").map((word, i) => (
@@ -44,10 +52,10 @@ function Hero() {
             ))}
             <span className="period" aria-hidden="true" />
           </h1>
-          <p className="position">{role} at <strong>{company}</strong></p>
+          <p className="position">{profile.specialty}</p>
           <p className="statement">{profile.statement}</p>
           <div className="hero-actions flex flex-wrap items-center">
-            <a href="#about" className="button filled">Explore my work <ArrowDownRight size={19} /></a>
+            <a href="#projects" className="button filled">Explore my work <ArrowDownRight size={19} /></a>
             {profile.resume && <a className="inline-link" href={profile.resume} download>Résumé <Download size={16} /></a>}
           </div>
         </div>
@@ -115,35 +123,100 @@ function Expertise() {
   );
 }
 
+const demos = { sales: SalesDashboard, inventory: InventoryTracker, tasks: TaskManager };
+
+function TechnologyTags({ tools }: { tools: readonly string[] }) {
+  return (
+    <ul className="tech-tags" aria-label="Technologies">
+      {tools.map((tool) => <li key={tool}>{tool}</li>)}
+    </ul>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="projects section-pad" aria-labelledby="projects-heading">
+      <div className="wrap">
+        <SectionLabel number="03">Interactive demos</SectionLabel>
+        <h2 className="section-title" id="projects-heading">Tech <i>projects</i><em>.</em></h2>
+        <div className="project-grid">
+          {profile.projects.map(({ id, title, description, stack }) => {
+            const Demo = demos[id];
+            return (
+              <article className="project reveal" key={id} aria-labelledby={`project-${id}`}>
+                <div className={`project-preview preview-${id}`}>
+                  <Demo />
+                </div>
+                <h3 id={`project-${id}`}>{title}</h3>
+                <p>{description}</p>
+                <TechnologyTags tools={stack} />
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const technologyIcons = { code: CodeXml, web: PanelsTopLeft, business: Workflow };
+
+function Technologies() {
+  return (
+    <section id="technologies" className="technologies section-pad" aria-labelledby="technologies-heading">
+      <div className="wrap wide-grid">
+        <div>
+          <SectionLabel number="04">Tools & systems</SectionLabel>
+          <h2 className="section-title" id="technologies-heading">Technologies<em>.</em></h2>
+          <p className="body-copy">{profile.technologyIntro}</p>
+        </div>
+        <dl className="toolkit reveal">
+          {profile.technologies.map(({ id, category, tools }) => {
+            const Icon = technologyIcons[id];
+            return (
+              <div key={id}>
+                <dt><Icon aria-hidden="true" strokeWidth={1.6} />{category}</dt>
+                <dd><TechnologyTags tools={tools} /></dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 function Journey() {
   const education = profile.education;
   return (
     <section id="journey" className="journey section-pad" aria-labelledby="journey-heading">
       <div className="wrap wide-grid">
         <div className="journey-title">
-          <SectionLabel number="03">Experience & education</SectionLabel>
+          <SectionLabel number="05">Background</SectionLabel>
           <h2 className="section-title" id="journey-heading">My <i>journey</i><em>.</em></h2>
         </div>
         <div className="timeline">
           {profile.experience.map((job) => (
             <article className="reveal" key={job.dates}>
-              <p className="date">{job.dates}</p>
-              <h3>{job.role}</h3>
-              <p className="organization">{job.company}</p>
-              <p>{job.location} <br />{job.type}</p>
+              <h3><BriefcaseBusiness aria-hidden="true" />Experience</h3>
+              <h4>{job.company}</h4>
+              <p className="qualification">{job.role}</p>
+              <p className="date">{job.dates} · {job.type}</p>
+              <p>{job.location}</p>
               <p>{job.description}</p>
             </article>
           ))}
           <article className="reveal">
+            <h3><GraduationCap aria-hidden="true" />Education</h3>
+            <h4>{education.university}</h4>
+            <p className="qualification"><abbr title={education.degree}>B.E.</abbr> in {education.field}</p>
             <p className="date">{education.dates}</p>
-            <h3>{education.degree}</h3>
-            <p className="organization">{education.field}</p>
-            <p>{education.college}<br />{education.university}</p>
+            <p>{education.college}</p>
             <p>{education.description}</p>
-            <details className="activities">
-              <summary>Campus activities <Plus size={17} /></summary>
+            <div className="activities">
+              <h5>Campus activities</h5>
               <ul>{education.activities.map((label) => <li key={label}>{label}</li>)}</ul>
-            </details>
+            </div>
           </article>
         </div>
       </div>
@@ -152,20 +225,34 @@ function Journey() {
 }
 
 function Contact() {
-  const { email, phone, linkedin, resume, closing, name, location } = profile;
+  const { email, whatsapp, linkedin, resume, closing, name, location } = profile;
+  const contacts = [
+    { label: "WhatsApp", icon: MessageCircle, href: whatsapp && `https://wa.me/${whatsapp.replace(/\D/g, "")}` },
+    { label: "Gmail", icon: Mail, href: email && `mailto:${email}` },
+    { label: "LinkedIn", icon: Linkedin, href: linkedin },
+  ];
   return (
     <section id="contact" className="contact" aria-labelledby="contact-heading">
       <div className="contact-stage">
         <div className="wrap contact-copy reveal">
-          <SectionLabel number="04">Contact</SectionLabel>
+          <SectionLabel number="06">Contact</SectionLabel>
           <h2 className="section-title" id="contact-heading">Let’s <i>connect</i><em>.</em></h2>
           <p>{closing}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            {email && <a className="button filled" href={`mailto:${email}`}>Email me <ArrowUpRight size={18} /></a>}
-            {phone && <a className="inline-link" href={`tel:${phone}`}>{phone} <ArrowUpRight size={17} /></a>}
-            {linkedin && <a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={17} /></a>}
+          <div className="contact-methods">
+            {contacts.map(({ label, icon: Icon, href }) => {
+              const content = <><Icon size={18} aria-hidden="true" />{label}</>;
+              return href ? (
+                <a key={label} className="button outline-button" href={href}
+                  target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer">
+                  {content}
+                </a>
+              ) : (
+                <button key={label} className="button" disabled title="Contact details coming soon">
+                  {content}
+                </button>
+              );
+            })}
             {resume && <a className="inline-link" href={resume} download>Résumé <Download size={16} /></a>}
-            <CopyLink />
           </div>
         </div>
       </div>
@@ -189,6 +276,8 @@ export default function Home() {
         <Hero />
         <About />
         <Expertise />
+        <Projects />
+        <Technologies />
         <Journey />
         <Contact />
       </main>

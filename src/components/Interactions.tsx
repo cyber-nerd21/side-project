@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Link2, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Mark } from "./Artwork";
 
-const sections = ["Home", "About", "Expertise", "Journey"];
+const sections = ["Home", "About", "Expertise", "Projects", "Technologies", "Journey"];
 
 export function Header({ name }: { name: string }) {
   const [active, setActive] = useState("home");
@@ -93,40 +93,6 @@ export function Clock({ timeZone }: { timeZone: string }) {
   return <span className="time tabular-nums">{time}</span>;
 }
 
-export function CopyLink() {
-  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
-  const [url, setUrl] = useState("");
-
-  useEffect(() => {
-    if (status !== "copied") return;
-    const reset = window.setTimeout(() => setStatus("idle"), 2200);
-    return () => clearTimeout(reset);
-  }, [status]);
-
-  async function copy() {
-    const address = location.origin + location.pathname;
-    try {
-      await navigator.clipboard.writeText(address);
-      setStatus("copied");
-    } catch {
-      setUrl(address);
-      setStatus("manual");
-    }
-  }
-
-  if (status === "manual") {
-    return (
-      <input aria-label="Profile link" className="manual-link" value={url} readOnly
-        autoFocus onFocus={(event) => event.target.select()} onBlur={() => setStatus("idle")} />
-    );
-  }
-  return (
-    <button className="button outline-button copy" onClick={copy} aria-live="polite">
-      {status === "copied" ? <>Link copied <Check size={17} /></> : <>Copy profile link <Link2 size={17} /></>}
-    </button>
-  );
-}
-
 export function Motion() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -159,7 +125,7 @@ export function Motion() {
       }
 
       function move(event: PointerEvent) {
-        if (!visible) return;
+        if (!visible || event.pointerType === "touch") return;
         goalX = event.clientX * 2 / innerWidth - 1;
         goalY = event.clientY * 2 / innerHeight - 1;
         queue();
@@ -167,9 +133,6 @@ export function Motion() {
       function center() {
         goalX = goalY = 0;
         queue();
-      }
-      function touch(event: PointerEvent) {
-        if (event.pointerType === "touch") move(event);
       }
       function resize() {
         height = hero.offsetHeight;
@@ -194,7 +157,6 @@ export function Motion() {
       queue();
       window.addEventListener("scroll", queue, { passive: true });
       window.addEventListener("resize", resize);
-      hero.addEventListener("pointerdown", touch, { passive: true });
       hero.addEventListener("pointermove", move, { passive: true });
       hero.addEventListener("pointerleave", center);
       dispose = () => {
@@ -203,7 +165,6 @@ export function Motion() {
         reveals.disconnect();
         window.removeEventListener("scroll", queue);
         window.removeEventListener("resize", resize);
-        hero.removeEventListener("pointerdown", touch);
         hero.removeEventListener("pointermove", move);
         hero.removeEventListener("pointerleave", center);
         art.removeAttribute("style");

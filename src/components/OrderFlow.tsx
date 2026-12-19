@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Play, X } from "lucide-react";
 import type { portfolio } from "../data/portfolio";
 
@@ -17,16 +17,17 @@ export function OrderFlow({ illustration, steps }: FlowProps) {
   function show(i: number, trigger: HTMLButtonElement) {
     origin.current = trigger;
     setIndex(i);
-    requestAnimationFrame(() => {
-      const detail = panel.current;
-      if (!detail) return;
-      detail.focus({ preventScroll: true });
-      const bounds = detail.getBoundingClientRect();
-      if (bounds.top < 80 || bounds.bottom > innerHeight - 18) {
-        detail.scrollIntoView({ block: "center" });
-      }
-    });
   }
+
+  useLayoutEffect(() => {
+    const detail = panel.current;
+    if (index === null || !detail) return;
+    if (!detail.contains(document.activeElement)) detail.focus({ preventScroll: true });
+    const bounds = detail.getBoundingClientRect();
+    if (bounds.top < 80 || bounds.bottom > innerHeight - 18) {
+      detail.scrollIntoView({ block: "center" });
+    }
+  }, [index]);
 
   function close() {
     setIndex(null);

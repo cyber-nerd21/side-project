@@ -18,8 +18,8 @@ const manrope = localFont({
   display: "swap",
 });
 
-const { name, statement, specialty, experience } = portfolio;
-const title = `${name} — ${specialty} · ${experience[0].role} at ${experience[0].company}`;
+const { name, statement, specialty } = portfolio;
+const title = `${name} — ${specialty}`;
 
 export const metadata: Metadata = {
   title,

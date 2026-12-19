@@ -3,7 +3,7 @@ const name = "Shreya Singh";
 
 export const portfolio = {
   name,
-  specialty: "Enterprise Sales & ERP Solutions",
+  specialty: "Computer Engineering & Enterprise Sales",
   city: "Mumbai, India",
   location: "Mumbai, Maharashtra, India",
   timeZone: "Asia/Kolkata",
@@ -43,7 +43,7 @@ export const portfolio = {
     "behind the process.",
   ],
   bio: [
-    `I’m ${name}, a B2B technology sales professional based in Mumbai. My background in computer engineering helps me translate everyday business problems into software requirements.`,
+    `I’m ${name}, a computer engineer based in Mumbai. I work in enterprise sales, helping teams turn everyday business problems into clear software requirements.`,
     "One of my favourite ways to understand a business is to follow a single order. Who checks stock? Who sends the invoice? Where does someone have to enter the same details twice?",
   ],
 
@@ -75,15 +75,44 @@ export const portfolio = {
     },
   ],
 
+  // Interactive examples with sample data, independent of client work.
+  projects: [
+    {
+      id: "sales",
+      title: "Sales Dashboard",
+      description: "Switch between years to compare total revenue and spot monthly sales trends.",
+      stack: ["React", "TypeScript", "SVG"],
+    },
+    {
+      id: "inventory",
+      title: "Inventory Tracker",
+      description: "Adjust stock as orders come in and see when it’s time to reorder.",
+      stack: ["React", "TypeScript"],
+    },
+    {
+      id: "tasks",
+      title: "Task Manager",
+      description: "Check off client follow-ups and track progress through the day.",
+      stack: ["React", "HTML", "CSS"],
+    },
+  ] as const,
+  technologyIntro:
+    "I learned Java in college. The demos here use React and TypeScript to explore the everyday decisions sales teams make.",
+  technologies: [
+    { id: "code", category: "Programming", tools: ["Java", "TypeScript"] },
+    { id: "web", category: "Web development", tools: ["React", "HTML", "CSS", "SVG"] },
+    { id: "business", category: "Business systems", tools: ["ERP", "CRM"] },
+  ] as const,
+
   experience: [
     {
-      role: "Director",
+      role: "Enterprise Sales Specialist",
       company: "Nuvensys Solutions LLP",
-      dates: "June 2025 – Present",
+      dates: "Joined June 2025",
       location: "Navi Mumbai, Maharashtra, India",
       type: "Full-time · On-site",
       description:
-        "My role brings together entrepreneurship and enterprise technology sales. I work with companies to identify suitable ERP and IT solutions, develop new business and build strategic partnerships.",
+        "I worked with business teams to understand their sales and inventory processes, evaluate ERP and IT solutions, and build relationships with technology partners.",
     },
   ],
   education: {
@@ -93,7 +122,7 @@ export const portfolio = {
     university: "University of Mumbai",
     dates: "July 2012 – May 2016",
     description:
-      "Studying computer engineering and working with Java gave me a technical foundation for discussing software with clients.",
+      "My computer science coursework taught me to break a problem into smaller steps. I use the same approach when I talk through a business process with a client.",
     activities: [
       "Finance Club",
       "Volunteer Activities",
@@ -104,10 +133,10 @@ export const portfolio = {
   },
 
   closing: "I’m open to conversations about enterprise sales, technology partnerships and new opportunities.",
-  // Empty fields stay hidden. Use a full URL for LinkedIn.
   portrait: "",
+  // Empty contacts stay disabled. Include the country code for WhatsApp and a full LinkedIn URL.
   email: "",
-  phone: "",
+  whatsapp: "",
   linkedin: "",
   resume: "",
 };

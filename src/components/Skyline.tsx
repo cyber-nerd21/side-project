@@ -42,6 +42,13 @@ export function Skyline({ topics }: { topics: string[] }) {
             const section = document.getElementById(`topic-${index}`) as HTMLDetailsElement;
             section.open = true;
             section.querySelector("summary")?.focus({ preventScroll: true });
+            // A section-level jump can leave the chosen topic below a short screen.
+            if (window.matchMedia("(max-width: 960px), (pointer: coarse)").matches &&
+                section.closest("section")!.offsetHeight > window.innerHeight) {
+              event.preventDefault();
+              window.history.pushState(null, "", "#expertise");
+              section.scrollIntoView({ block: "center" });
+            }
           }}>
           <span className="beacon" aria-hidden="true" />
           <span className="tower-caption">{topics[index]} <ArrowUpRight size={14} /></span>
