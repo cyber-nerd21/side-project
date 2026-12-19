@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { portfolio as profile } from "../data/portfolio";
 import { Clock, Header, Motion } from "../components/Interactions";
+import { ScrollProgress } from "../components/PageEffects";
 import { Wireframe } from "../components/Artwork";
 import { Skyline } from "../components/Skyline";
 import { OrderFlow } from "../components/OrderFlow";
@@ -282,6 +283,7 @@ export default function Home() {
         <Contact />
       </main>
       <Motion />
+      <ScrollProgress />
     </>
   );
 }

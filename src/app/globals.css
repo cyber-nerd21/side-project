@@ -592,6 +592,16 @@ details[open] svg { transform: rotate(45deg); }
   transition: box-shadow .32s;
 }
 .project-preview:is(:hover, :focus-within) { box-shadow: 0 4px 22px #245ed826; }
+@media (hover: hover) and (pointer: fine) {
+  .project:hover .project-preview {
+    box-shadow: 0 16px 34px -10px color-mix(in srgb, var(--tint) 42%, transparent),
+                0 0 0 1px color-mix(in srgb, var(--tint) 22%, transparent);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-preview { transition: box-shadow .32s, transform .4s var(--ease); }
+  .project:hover .project-preview { transform: translateY(-6px) scale(1.012); }
+}
 .project-preview::before {
   content: "";
   position: absolute;

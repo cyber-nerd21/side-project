@@ -1,0 +1,27 @@
+.track {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+  --progress: 0;
+  inset: 0 0 0 auto;
+  z-index: 11;
+  width: 3px;
+  background: #5297ec20;
+}
+.track:not([aria-valuenow]) { visibility: hidden; }
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#09377e, var(--accent) 48%, #5297ec);
+  transform-origin: top;
+  transform: scaleY(var(--progress));
+  transition: transform 100ms var(--ease);
+}
+@media (max-width: 960px), (pointer: coarse) {
+  .track { width: 2px; }
+}
+
+@media print {
+  .track { display: none; }
+}
